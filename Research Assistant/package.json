@@ -1,0 +1,9 @@
+{
+  "name": "research-assistant",
+  "private": true,
+  "description": "Start the Research Assistant site from the project folder.",
+  "scripts": {
+    "start": "node server/server.js",
+    "install-server": "npm install --prefix server"
+  }
+}

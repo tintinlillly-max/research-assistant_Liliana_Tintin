@@ -1,0 +1,594 @@
+<!DOCTYPE HTML>
+<!--
+	Research Assistant: The Loneliest 'S'
+	Built on the Astral template (HTML5 UP). The template files live in assets/.
+
+	HOW TO EDIT (read GUIDE.md first)
+	---------------------------------
+	You can change visible words such as Student 01.
+	Do not remove the <link> or <script> lines.
+	Do not rename id="dashboard" or the other id names.
+	Do not edit anything inside the assets folder.
+-->
+<html lang="en">
+	<head>
+		<title>Research Assistant: The Loneliest 'S'</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<link rel="stylesheet" href="css/research.css" />
+	</head>
+	<body class="is-preload research-app">
+		<a class="skip" href="#main">Skip to content</a>
+		<div id="wrapper">
+
+			<nav id="nav" aria-label="Sections">
+				<div class="brand">
+					<h1>Research Assistant: The Loneliest 'S'</h1>
+					<img src="images/logo.png" alt="Its English logo" />
+				</div>
+				<a href="#dashboard" class="icon solid fa-home"><span>Dashboard</span></a>
+				<a href="#students" class="icon solid fa-users"><span>Students</span></a>
+				<a href="#recordings" class="icon solid fa-microphone"><span>Recordings &amp; Coding</span></a>
+				<a href="#articles" class="icon solid fa-book"><span>Articles</span></a>
+				<a href="#stats" class="icon solid fa-chart-bar"><span>Stats &amp; Report</span></a>
+			</nav>
+
+			<button type="button" id="nav-backdrop" class="nav-backdrop" aria-label="Close menu"></button>
+
+			<header class="topbar">
+				<button type="button" id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+					<span class="icon solid fa-bars" aria-hidden="true"></span>
+					Menu
+				</button>
+				<form id="search-form" class="search-form" role="search">
+					<label for="global-search">Search</label>
+					<input id="global-search" type="search" name="search" placeholder="Students, recordings, articles" />
+				</form>
+				<div class="account">
+					<span class="teacher-name" id="teacher-label">Liliana</span>
+					<div class="menu-wrap">
+						<button type="button" id="settings-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="settings-menu">
+							<span class="icon solid fa-cog" aria-hidden="true"></span>
+							Settings
+						</button>
+						<ul id="settings-menu" role="menu" hidden>
+							<li role="none"><button type="button" role="menuitem" data-action="profile">Profile</button></li>
+							<li role="none"><button type="button" role="menuitem" data-action="privacy">Privacy &amp; consent</button></li>
+							<li role="none"><button type="button" role="menuitem" data-action="sign-out" id="sign-out-item">Sign out</button></li>
+						</ul>
+					</div>
+				</div>
+			</header>
+
+			<div id="banners">
+				<p id="app-message" class="banner" role="status" hidden></p>
+				<p id="storage-banner" class="banner warn" role="status" hidden>Recordings storage is over 80% of the free 1 GB limit. Delete old files before new uploads start to fail.</p>
+			</div>
+
+			<div id="main" role="main">
+
+				<article id="dashboard" class="panel">
+					<header>
+						<h2>Dashboard</h2>
+						<p>A 4-week TBLT study of word-final /-s/ with Korean EFL students. Counts come from the database after you sign in.</p>
+					</header>
+					<div class="summary">
+						<section class="card">
+							<h3>Active students</h3>
+							<p class="stat" id="stat-active">—</p>
+							<p class="hint" id="hint-active">Sign in to load the class.</p>
+						</section>
+						<section class="card">
+							<h3>Pending codings</h3>
+							<p class="stat" id="stat-pending">—</p>
+							<p class="hint" id="hint-pending">Recordings that are not coded yet.</p>
+						</section>
+						<section class="card">
+							<h3>Saved articles</h3>
+							<p class="stat" id="stat-articles">—</p>
+							<p class="hint" id="hint-articles">Articles on My Shelf.</p>
+						</section>
+					</div>
+					<h3>Quick actions</h3>
+					<div class="actions-row">
+						<a class="button primary" href="#recordings">Upload recording</a>
+						<a class="button" href="#articles">Search articles</a>
+						<a class="button" href="#stats">Open stats</a>
+					</div>
+				</article>
+
+				<article id="students" class="panel">
+					<header>
+						<h2>Students</h2>
+						<p>Names come from the private students table. A row that says Consent pending cannot be opened for coding.</p>
+					</header>
+					<form id="add-student-form" class="stack-form">
+						<label for="new-name">Name</label>
+						<input id="new-name" type="text" name="name" autocomplete="off" />
+						<label for="new-level">Level</label>
+						<select id="new-level" name="level">
+							<option value="A2">A2</option>
+							<option value="B1">B1</option>
+						</select>
+						<label for="new-contact">Parent contact</label>
+						<input id="new-contact" type="text" name="parent_contact" autocomplete="off" />
+						<label for="new-consent">Consent</label>
+						<select id="new-consent" name="consent_status">
+							<option value="pending">Consent pending</option>
+							<option value="signed">Signed</option>
+						</select>
+						<label for="consent-file">Consent form (optional PDF)</label>
+						<input id="consent-file" type="file" accept="application/pdf,.pdf" />
+						<button type="submit">Add student</button>
+					</form>
+					<div class="table-scroll">
+						<table class="default" id="student-table">
+							<caption class="visually-hidden">Students</caption>
+							<thead>
+								<tr>
+									<th scope="col">Photo</th>
+									<th scope="col">Name</th>
+									<th scope="col">Level</th>
+									<th scope="col">Consent</th>
+									<th scope="col" class="skip-export">Actions</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td><span class="avatar" aria-hidden="true">01</span></td>
+									<td class="student-name">Student 01</td>
+									<td class="student-level">A2</td>
+									<td class="student-consent"><span class="badge signed">✓ signed</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+								<tr>
+									<td><span class="avatar" aria-hidden="true">02</span></td>
+									<td class="student-name">Student 02</td>
+									<td class="student-level">A2</td>
+									<td class="student-consent"><span class="badge signed">✓ signed</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+								<tr data-recordings="Reading Task A — 2026-01-15 — Pending">
+									<td><span class="avatar" aria-hidden="true">03</span></td>
+									<td class="student-name">Student 03</td>
+									<td class="student-level">A2</td>
+									<td class="student-consent"><span class="badge signed">✓ signed</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+								<tr>
+									<td><span class="avatar" aria-hidden="true">04</span></td>
+									<td class="student-name">Student 04</td>
+									<td class="student-level">A2</td>
+									<td class="student-consent"><span class="badge signed">✓ signed</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+								<tr>
+									<td><span class="avatar" aria-hidden="true">05</span></td>
+									<td class="student-name">Student 05</td>
+									<td class="student-level">A2</td>
+									<td class="student-consent"><span class="badge signed">✓ signed</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+								<tr>
+									<td><span class="avatar" aria-hidden="true">06</span></td>
+									<td class="student-name">Student 06</td>
+									<td class="student-level">A2</td>
+									<td class="student-consent"><span class="badge signed">✓ signed</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+								<tr data-recordings="TBLT Task B — 2026-01-22 — Coded">
+									<td><span class="avatar" aria-hidden="true">07</span></td>
+									<td class="student-name">Student 07</td>
+									<td class="student-level">A2</td>
+									<td class="student-consent"><span class="badge signed">✓ signed</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+								<tr>
+									<td><span class="avatar" aria-hidden="true">08</span></td>
+									<td class="student-name">Student 08</td>
+									<td class="student-level">A2</td>
+									<td class="student-consent"><span class="badge signed">✓ signed</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+								<tr>
+									<td><span class="avatar" aria-hidden="true">09</span></td>
+									<td class="student-name">Student 09</td>
+									<td class="student-level">B1</td>
+									<td class="student-consent"><span class="badge signed">✓ signed</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+								<tr>
+									<td><span class="avatar" aria-hidden="true">10</span></td>
+									<td class="student-name">Student 10</td>
+									<td class="student-level">B1</td>
+									<td class="student-consent"><span class="badge signed">✓ signed</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+								<tr>
+									<td><span class="avatar" aria-hidden="true">11</span></td>
+									<td class="student-name">Student 11</td>
+									<td class="student-level">B1</td>
+									<td class="student-consent"><span class="badge pending">Consent pending</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+								<tr data-recordings="Reading Task A — 2026-01-29 — Pending">
+									<td><span class="avatar" aria-hidden="true">12</span></td>
+									<td class="student-name">Student 12</td>
+									<td class="student-level">B1</td>
+									<td class="student-consent"><span class="badge pending">Consent pending</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+								<tr>
+									<td><span class="avatar" aria-hidden="true">13</span></td>
+									<td class="student-name">Student 13</td>
+									<td class="student-level">B1</td>
+									<td class="student-consent"><span class="badge pending">Consent pending</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+								<tr>
+									<td><span class="avatar" aria-hidden="true">14</span></td>
+									<td class="student-name">Student 14</td>
+									<td class="student-level">B1</td>
+									<td class="student-consent"><span class="badge pending">Consent pending</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+								<tr>
+									<td><span class="avatar" aria-hidden="true">15</span></td>
+									<td class="student-name">Student 15</td>
+									<td class="student-level">B1</td>
+									<td class="student-consent"><span class="badge pending">Consent pending</span></td>
+									<td class="skip-export"><button type="button" class="open-profile">Open profile</button></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</article>
+
+				<article id="recordings" class="panel">
+					<header>
+						<h2>Recordings &amp; Coding</h2>
+						<p>Word-final /-s/. A student with consent pending cannot be selected for coding.</p>
+					</header>
+					<div class="actions-row">
+						<button type="button" class="primary" id="upload-btn">Upload recording</button>
+						<button type="button" class="button" id="start-playback">Start playback session</button>
+					</div>
+					<form id="upload-meta" class="stack-form">
+						<label for="upload-student">Student</label>
+						<select id="upload-student" name="student"></select>
+						<label for="upload-task">Task name</label>
+						<input id="upload-task" type="text" name="task" placeholder="Reading Task A" />
+					</form>
+					<label class="visually-hidden" for="recording-file">Recording file</label>
+					<input id="recording-file" class="visually-hidden" type="file" accept="audio/*" tabindex="-1" />
+					<button type="button" class="dropzone" id="dropzone">
+						Drop a recording here
+						<span class="hint" id="drop-hint">or use Upload recording. Files over 25 MB are rejected. Audio is compressed before it is saved.</span>
+					</button>
+					<div id="after-coding" class="actions-row" hidden>
+						<button type="button" id="after-back">Back to Recordings</button>
+						<button type="button" id="after-playback">Start playback session for this student</button>
+					</div>
+					<div class="table-scroll">
+						<table class="default" id="recording-table">
+							<caption class="visually-hidden">Recordings</caption>
+							<thead>
+								<tr>
+									<th scope="col">Student</th>
+									<th scope="col">Task</th>
+									<th scope="col">Date</th>
+									<th scope="col">Status</th>
+									<th scope="col">TLU score</th>
+									<th scope="col">Sound tags</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr class="coding-row" data-student="Student 03" data-task="Reading Task A" data-date="2026-01-15">
+									<td><button type="button" class="row-open" aria-label="Open coding for Student 03, Reading Task A">Student 03</button></td>
+									<td>Reading Task A</td>
+									<td>2026-01-15</td>
+									<td><span class="badge pending">Pending</span></td>
+									<td>— <span class="visually-hidden">Not coded yet</span></td>
+									<td>— <span class="visually-hidden">Not coded yet</span></td>
+								</tr>
+								<tr class="coding-row" data-student="Student 07" data-task="TBLT Task B" data-date="2026-01-22">
+									<td><button type="button" class="row-open" aria-label="Open coding for Student 07, TBLT Task B">Student 07</button></td>
+									<td>TBLT Task B</td>
+									<td>2026-01-22</td>
+									<td><span class="badge signed">Coded</span></td>
+									<td>78%</td>
+									<td>9 clear / 3 hidden / 4 dropped / 2 eu</td>
+								</tr>
+								<tr class="coding-row is-locked" data-student="Student 12" data-task="Reading Task A" data-date="2026-01-29">
+									<td>
+										<button type="button" class="row-open" aria-disabled="true" aria-label="Student 12 cannot be coded because consent is pending">Student 12</button>
+										<span class="badge pending">Consent pending</span>
+									</td>
+									<td>Reading Task A</td>
+									<td>2026-01-29</td>
+									<td><span class="badge pending">Pending</span></td>
+									<td>— <span class="visually-hidden">Not coded yet</span></td>
+									<td>— <span class="visually-hidden">Not coded yet</span></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<section id="coding-panel" hidden aria-labelledby="coding-title">
+						<h3 id="coding-title">Two-Tier Coding</h3>
+						<p id="coding-who"></p>
+						<p class="hint" id="coding-hint">Yellow words are possible word-final /s/ targets. Their times are marked on the waveform.</p>
+						<div id="coding-wave" aria-label="Recording waveform"></div>
+						<div class="actions-row audio-transport" id="coding-transport">
+							<button type="button" id="coding-pause" disabled>
+								<span class="icon solid fa-pause" aria-hidden="true"></span>
+								<span class="transport-label">Pause</span>
+							</button>
+							<button type="button" id="coding-stop" disabled>
+								<span class="icon solid fa-stop" aria-hidden="true"></span>
+								Stop
+							</button>
+							<span id="coding-time" class="transport-time">00:00</span>
+						</div>
+						<form id="coding-form">
+							<div class="table-scroll">
+								<table class="default coding-table" id="coding-table">
+									<caption class="visually-hidden">Transcript with TLU and sound tags</caption>
+									<thead>
+										<tr>
+											<th scope="col">Word</th>
+											<th scope="col">Start</th>
+											<th scope="col">End</th>
+											<th scope="col">TLU</th>
+											<th scope="col">Sound tag</th>
+											<th scope="col">Play</th>
+										</tr>
+									</thead>
+									<tbody></tbody>
+								</table>
+							</div>
+							<p id="coding-summary" class="coding-summary" aria-live="polite">TLU: 0% (0/0). Sound tags: 0 clear /s/, 0 hidden /s/, 0 dropped, 0 eu added.</p>
+							<div class="actions-row">
+								<button type="button" id="coding-save">Save coding</button>
+								<button type="button" id="coding-close">Close coding</button>
+							</div>
+						</form>
+					</section>
+				</article>
+
+				<article id="articles" class="panel">
+					<header>
+						<h2>Articles</h2>
+						<p>Search uses OpenAlex, then Semantic Scholar if OpenAlex is unavailable. Saved articles stay on My Shelf.</p>
+					</header>
+					<div class="tabs" role="tablist" aria-label="Article views">
+						<button type="button" role="tab" id="tab-search" aria-controls="panel-search" aria-selected="true">Search</button>
+						<button type="button" role="tab" id="tab-shelf" aria-controls="panel-shelf" aria-selected="false" tabindex="-1">My Shelf</button>
+					</div>
+					<div id="panel-search" role="tabpanel" aria-labelledby="tab-search">
+						<form id="article-search">
+							<label for="article-query">Keywords</label>
+							<input id="article-query" type="text" name="keywords" />
+							<button type="submit" class="primary">Search OpenAlex</button>
+						</form>
+						<p><a class="button" id="scholar-link" href="https://scholar.google.com/scholar?q=" target="_blank" rel="noopener noreferrer">Open in Google Scholar</a></p>
+						<ul id="search-results" class="results"></ul>
+					</div>
+					<div id="panel-shelf" role="tabpanel" aria-labelledby="tab-shelf" hidden>
+						<div class="actions-row">
+							<button type="button" id="upload-article-btn">Upload article PDF</button>
+						</div>
+						<label class="visually-hidden" for="article-pdf">Article PDF</label>
+						<input id="article-pdf" class="visually-hidden" type="file" accept="application/pdf,.pdf" tabindex="-1" />
+						<p class="empty" id="shelf-empty">No saved articles yet</p>
+						<ul id="shelf-list" class="results"></ul>
+					</div>
+				</article>
+
+				<article id="stats" class="panel">
+					<header>
+						<h2>Stats &amp; Report</h2>
+						<p>Charts use coded recordings when they exist. Until then, the shapes are only a guide.</p>
+					</header>
+					<div class="chart-grid">
+						<section class="card">
+							<h3>Pre vs. Post TLU</h3>
+							<div class="bars" id="tlu-bars" role="img" aria-label="Bar chart comparing pre and post TLU.">
+								<div class="pre" id="bar-pre">Pre</div>
+								<div class="post" id="bar-post">Post</div>
+							</div>
+							<p class="chart-note" id="tlu-note">Sign in to load scores.</p>
+						</section>
+						<section class="card">
+							<h3>Sound error breakdown</h3>
+							<div class="pie-wrap">
+								<div class="pie" id="sound-pie" role="img" aria-label="Pie chart of clear /s/, hidden /s/, dropped, and eu added."></div>
+								<ul class="legend">
+									<li><span class="swatch clear" aria-hidden="true"></span> clear /s/</li>
+									<li><span class="swatch hidden" aria-hidden="true"></span> hidden /s/</li>
+									<li><span class="swatch dropped" aria-hidden="true"></span> dropped</li>
+									<li><span class="swatch eu" aria-hidden="true"></span> "eu" added</li>
+								</ul>
+							</div>
+							<p class="chart-note" id="sound-note">Sign in to load sound tags.</p>
+						</section>
+					</div>
+					<p id="explain-text" class="explain-text" hidden></p>
+					<div class="actions-row">
+						<button type="button" class="primary" id="explain-btn">Explain in plain English</button>
+					</div>
+					<form id="export-form" class="stack-form">
+						<label for="export-type">Export</label>
+						<select id="export-type" name="type">
+							<option value="tlu">TLU scores</option>
+							<option value="sound">Sound tags</option>
+							<option value="articles">Articles</option>
+						</select>
+						<label for="export-format">Format</label>
+						<select id="export-format" name="format">
+							<option value="csv">CSV</option>
+							<option value="docx">Word</option>
+						</select>
+						<div class="actions-row">
+							<button type="button" id="export-btn">Download anonymized file</button>
+							<button type="button" id="close-study">Close study</button>
+						</div>
+					</form>
+					<p id="retention-note" class="banner warn" hidden>Keep the study files for 3 years, then delete them. Real names stay only in the private database. This export uses codes such as S01.</p>
+				</article>
+
+				<article id="playback" class="panel">
+					<a class="button primary playback-back" href="#recordings">Back to Recordings</a>
+					<h1>Playback Feedback</h1>
+					<p class="question" id="listen-question">Listen and circle: did you hear the /s/ clearly, was it hidden, or was it missing?</p>
+					<div class="actions-row audio-transport" id="clip-transport">
+						<button type="button" id="clip-pause" disabled>
+							<span class="icon solid fa-pause" aria-hidden="true"></span>
+							<span class="transport-label">Pause</span>
+						</button>
+						<button type="button" id="clip-stop" disabled>
+							<span class="icon solid fa-stop" aria-hidden="true"></span>
+							Stop
+						</button>
+						<span id="clip-time" class="transport-time">00:00</span>
+					</div>
+					<div id="playback-clips"></div>
+					<div class="actions-row">
+						<button type="button" id="playback-submit" hidden>Submit my answers</button>
+					</div>
+					<p id="playback-thanks" class="hint" hidden>Thanks! Your answers were saved.</p>
+				</article>
+
+			</div>
+
+			<div id="footer">
+				<p>Student names stay in the private database. Exported files use codes such as S01.</p>
+			</div>
+
+			<div id="profile-root" hidden>
+				<button type="button" id="profile-backdrop" class="drawer-backdrop" aria-label="Close profile"></button>
+				<aside id="profile-drawer" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+					<button type="button" id="profile-close">Close</button>
+					<h2 id="profile-title">Edit student</h2>
+					<p class="hint" id="profile-name"></p>
+					<form id="profile-form" class="stack-form">
+						<label for="profile-level">Level</label>
+						<select id="profile-level" name="level">
+							<option value="A2">A2</option>
+							<option value="B1">B1</option>
+						</select>
+						<label for="profile-contact">Parent contact</label>
+						<input id="profile-contact" type="text" name="parent_contact" autocomplete="off" />
+						<label for="profile-consent">Consent</label>
+						<select id="profile-consent" name="consent_status">
+							<option value="pending">Consent pending</option>
+							<option value="signed">Signed</option>
+						</select>
+						<button type="submit" id="profile-save">Save changes</button>
+						<p id="profile-saved" class="hint" hidden>Saved.</p>
+					</form>
+					<p class="hint">Recordings</p>
+					<div id="profile-recordings">No recordings yet</div>
+				</aside>
+			</div>
+
+			<div id="account-root" class="app-modal" hidden>
+				<button type="button" id="account-backdrop" class="drawer-backdrop" aria-label="Close profile"></button>
+				<div class="modal-card modal-card-narrow" role="dialog" aria-modal="true" aria-labelledby="account-title">
+					<h2 id="account-title">Profile</h2>
+					<p class="hint">Signed in as</p>
+					<p id="account-email"></p>
+					<button type="button" id="change-password-btn">Change password</button>
+					<form id="password-form" class="stack-form" hidden>
+						<label for="new-password">New password</label>
+						<input id="new-password" type="password" name="new-password" autocomplete="new-password" minlength="6" required />
+						<label for="confirm-password">Confirm new password</label>
+						<input id="confirm-password" type="password" name="confirm-password" autocomplete="new-password" minlength="6" required />
+						<p class="hint">Use at least 6 characters.</p>
+						<p id="password-message" class="hint" role="status" hidden></p>
+						<div class="actions-row">
+							<button type="submit">Update password</button>
+							<button type="button" id="password-cancel">Cancel</button>
+						</div>
+					</form>
+					<div class="actions-row">
+						<button type="button" id="account-close">Close</button>
+					</div>
+				</div>
+			</div>
+
+			<div id="privacy-root" class="app-modal" hidden>
+				<button type="button" id="privacy-backdrop" class="drawer-backdrop" aria-label="Close privacy and consent"></button>
+				<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+					<div class="policy">
+						<h2 id="privacy-title">Privacy and Consent Policy for “Research Assistant: The Loneliest 'S'”</h2>
+						<p>This tool is used by a single teacher (the researcher) to support a 4-week study on English pronunciation with a small group of students (minors).</p>
+						<h3>What data is collected</h3>
+						<ul>
+							<li>Student names, levels (A2/B1), and parent contact details.</li>
+							<li>Signed consent forms (scanned PDFs) stored in a private folder.</li>
+							<li>Audio recordings of students reading or doing tasks.</li>
+							<li>Coded results (TLU scores and sound tags) derived from those recordings.</li>
+							<li>Saved academic articles and notes.</li>
+						</ul>
+						<h3>How data is stored</h3>
+						<ul>
+							<li>All data is stored in a secure, private database (Supabase).</li>
+							<li>Audio files and consent forms are stored in private buckets. Only the authenticated teacher can access them.</li>
+							<li>No student data is visible to other students. The Playback Feedback screen only shows the current student's own audio.</li>
+						</ul>
+						<h3>How data is used</h3>
+						<ul>
+							<li>Only for the purpose of this 4-week study and the teacher's master's report.</li>
+							<li>Anonymized data (coded as S01, S02, etc.) may be used in the final report. Names, contacts, and audio links are never shared in the report.</li>
+						</ul>
+						<h3>Data retention</h3>
+						<p>All files (consent forms, recordings, coded data) will be kept for 3 years after the study ends, and then deleted.</p>
+						<h3>Consent</h3>
+						<ul>
+							<li>No student is recorded or coded unless a signed consent form from their parent or guardian is on file.</li>
+							<li>Students with “pending” consent are excluded from all coding and playback activities.</li>
+							<li>Consent can be withdrawn at any time by contacting the teacher. If withdrawn, that student's data will be deleted.</li>
+						</ul>
+						<h3>Questions</h3>
+						<p>Please contact Liliana Tintin at <a href="mailto:tintin.lillly@gmail.com">tintin.lillly@gmail.com</a> for any questions about privacy or consent.</p>
+					</div>
+					<p><a class="button" href="documents/consent-form-template.pdf" download>Download consent form template (PDF)</a></p>
+					<div class="actions-row">
+						<button type="button" id="privacy-close">Close</button>
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/wavesurfer.js@7.8.6/dist/wavesurfer.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/wavesurfer.js@7.8.6/dist/plugins/regions.min.js"></script>
+		<script src="js/research.js"></script>
+
+		<div id="signin-root" hidden>
+			<button type="button" id="signin-backdrop" class="drawer-backdrop" aria-label="Close sign in"></button>
+			<form id="signin-form" role="dialog" aria-modal="true" aria-labelledby="signin-title">
+				<h2 id="signin-title">Sign in</h2>
+				<p class="hint">Use the teacher email and password from Supabase.</p>
+				<label for="signin-email">Email</label>
+				<input id="signin-email" type="email" name="email" autocomplete="username" required />
+				<label for="signin-password">Password</label>
+				<input id="signin-password" type="password" name="password" autocomplete="current-password" required />
+				<p id="signin-error" class="hint" role="alert" hidden></p>
+				<div class="actions-row">
+					<button type="submit">Sign in</button>
+					<button type="button" id="signin-cancel">Cancel</button>
+				</div>
+			</form>
+		</div>
+	</body>
+</html>
